@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import NavBar from "./components/NavBar";
 import HeroSlideshow from "./components/HeroSlideshow";
 import GalleryLightbox from "./components/GalleryLightbox";
-import { projects, artworks, newsletter, education, experience } from "./data/panels";
+import { artworks, newsletter, education, experience } from "./data/panels";
 
 export default function App() {
   const [galleryOpen, setGalleryOpen] = useState(false);
