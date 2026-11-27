@@ -9,6 +9,11 @@
   --serif: 'Playfair Display', Georgia, serif;
   --heading: 'Cormorant Garamond', Georgia, serif;
   --sans: 'DM Sans', -apple-system, Helvetica, Arial, sans-serif;
+  --body-size: 0.8125rem;
+  --body-leading: 1.5;
+  --content-width: 904px;
+  --side-column-width: 180px;
+  --content-gap: clamp(32px, 5vw, 64px);
 }
 
 @keyframes fadeIn {
@@ -23,6 +28,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
+  font-size: 0.9375rem;
   font-weight: 200;
   line-height: 1.6;
   animation: fadeIn 0.6s ease-out both;
@@ -68,10 +74,11 @@ a:hover { opacity: 0.7; }
   text-align: center;
   font-family: var(--sans);
   font-style: normal;
-  font-size: 18px;
+  font-size: 0.875rem;
   font-weight: 200;
   color: var(--muted);
-  max-width: 600px;
+  max-width: 760px;
+  text-wrap: balance;
   margin: 48px auto 16px;
   line-height: 1.7;
   padding: 0 24px;
@@ -86,7 +93,7 @@ a:hover { opacity: 0.7; }
 .heroPhotoRow {
   display: flex;
   gap: 12px;
-  padding: 48px 64px 0;
+  padding: 28px 64px 0;
   max-width: 100%;
 }
 .heroPhotoSlot {
@@ -128,47 +135,44 @@ a:hover { opacity: 0.7; }
 
 /* Profile Section */
 .profileSection {
-  text-align: center;
-  padding: 80px 24px 60px;
-  max-width: 780px;
-  margin: 0 auto;
+  background: #e8f1f3;
+  color: #000;
+  margin-top: 16px;
+  padding: 64px 48px;
+  scroll-margin-top: 80px;
 }
 .profileName {
   font-family: var(--heading);
-  font-size: 36px;
+  font-size: 1.375rem;
   font-weight: 400;
+  line-height: 1.2;
   letter-spacing: 0.01em;
-  margin: 0 0 28px;
+  margin: 0 0 12px;
 }
 .profileRow {
-  display: flex;
-  align-items: flex-start;
-  gap: 0;
-  position: relative;
-  padding-left: 40px;
+  display: grid;
+  grid-template-columns: var(--side-column-width) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--content-gap);
+  max-width: var(--content-width);
+  margin: 0 auto;
 }
 .profileBioBox {
-  background: var(--gray-box);
-  color: #fff;
-  padding: 40px 56px 48px;
-  border-radius: 2px;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: var(--body-size);
+  font-weight: 300;
+  line-height: var(--body-leading);
   text-align: left;
-  max-width: 460px;
-  flex-shrink: 0;
 }
+.profileBioBox p { margin: 0 0 8px; }
+.profileBioBox p:last-child { margin-bottom: 0; }
 .profileBioBox strong { font-weight: 500; }
 .profilePhoto {
-  width: 155px;
-  height: 155px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
   border-radius: 50%;
-  background: url('/me.png') center / cover no-repeat;
-  flex-shrink: 0;
-  margin-left: -30px;
-  margin-top: 24px;
-  position: relative;
-  z-index: 1;
 }
 
 /* Magazine Sections */
@@ -181,7 +185,7 @@ a:hover { opacity: 0.7; }
   border-top: none;
 }
 .magSectionInner {
-  max-width: 800px;
+  max-width: calc(var(--content-width) + 96px);
   margin: 0 auto;
   padding: 0 48px;
   text-align: center;
@@ -189,7 +193,7 @@ a:hover { opacity: 0.7; }
 .magSectionTitle {
   font-family: var(--heading);
   font-style: italic;
-  font-size: 36px;
+  font-size: 1.5rem;
   font-weight: 300;
   color: var(--text);
   margin: 0 0 16px;
@@ -198,7 +202,7 @@ a:hover { opacity: 0.7; }
 .magSectionTitleLight {
   font-family: var(--heading);
   font-style: italic;
-  font-size: 36px;
+  font-size: 1.5rem;
   font-weight: 300;
   color: #fff;
   margin: 0 0 16px;
@@ -217,143 +221,94 @@ a:hover { opacity: 0.7; }
   margin: 0 auto 48px;
 }
 
-/* Education */
-.eduBlock { margin-bottom: 16px; }
-.eduSchool {
-  font-family: var(--heading);
-  font-size: 24px;
-  font-weight: 400;
+/* Education and Experience */
+#education { padding: 40px 0; }
+#education .magDivider { margin-bottom: 24px; }
+#experience { padding-top: 40px; }
+.resumeSectionInner {
+  text-align: left;
+}
+.resumeSectionInner .magSectionTitle {
   font-style: normal;
-  margin: 0 0 6px;
+  font-weight: 400;
 }
-.eduDegree {
-  font-size: 15px;
-  color: var(--muted);
-  margin: 0 0 6px;
+.resumeSectionInner .magDivider { margin-left: 0; }
+.resumeRow {
+  display: grid;
+  grid-template-columns: var(--side-column-width) minmax(0, 1fr);
+  gap: var(--content-gap);
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
 }
-.eduNote {
-  font-size: 14px;
-  color: var(--muted);
-  font-style: italic;
-  margin: 0;
+.resumeRow:first-of-type { border-top: 0; padding-top: 0; }
+.resumeRow:last-child { padding-bottom: 0; }
+
+/* Connect each role along the space between dates and details. */
+.experienceTimeline {
+  --timeline-gap: var(--content-gap);
+  --timeline-x: calc(var(--side-column-width) + var(--timeline-gap) / 2);
+}
+.experienceTimeline .resumeRow {
+  position: relative;
+  gap: var(--timeline-gap);
+  border-top: 0;
+  padding: 0 0 40px;
+}
+.experienceTimeline .resumeRow:last-child { padding-bottom: 0; }
+.experienceTimeline .resumeRow::before {
+  content: "";
+  position: absolute;
+  left: var(--timeline-x);
+  top: 10px;
+  bottom: -10px;
+  width: 1px;
+  background: #c5d5d9;
+  pointer-events: none;
+}
+.experienceTimeline .resumeRow:last-child::before { display: none; }
+.experienceTimeline .resumeRow::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--timeline-x) + 0.5px);
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #708b93;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.resumePeriod, .resumeDetails {
+  font-family: var(--sans);
+  font-size: var(--body-size);
+  font-weight: 300;
+  color: var(--text);
+  line-height: var(--body-leading);
+}
+.resumePeriod { margin: 0; }
+.resumeDetails { min-width: 0; }
+.resumeTitle {
+  font: inherit;
+  margin: 0 0 4px;
+}
+.resumeTitle strong { font-weight: 600; }
+.resumeLocation, .eduDegree, .expRole {
+  font: inherit;
+  margin: 0 0 4px;
 }
 .eduActivities {
-  text-align: left;
+  margin: 8px 0 0;
+  padding-left: 18px;
 }
-.eduActivities p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 6px;
+.eduActivities li { margin: 0 0 4px; }
+.eduActivities li:last-child { margin-bottom: 0; }
+.expDesc { margin: 8px 0 0; }
+.eduNewsletterLink {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
 }
-
-/* Education Row */
-.eduRow {
-  display: inline-flex;
-  gap: 32px;
-  align-items: stretch;
-  margin-top: 16px;
-}
-.eduLeft {
-  flex: 0 0 260px;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.eduNewsletterCard {
-  flex: 0 0 280px;
-  flex-direction: column !important;
-}
-.eduNewsletterCard .outsideCardImage {
-  width: 100%;
-  height: 65px;
-  flex-shrink: 0;
-}
-.eduNewsletterCard .outsideCardText {
-  padding: 16px;
-  text-align: left;
-}
-.eduNewsletterCard .outsideCardText h3 { font-size: 16px; margin: 0 0 4px; }
-.eduNewsletterCard .outsideCardText p { font-size: 13px; margin: 0 0 8px; }
-.eduNewsletterCard .outsideCta { font-size: 9px; }
-
-/* Education Newsletter Card */
-.eduNewsletterCard {
-  display: flex;
-  margin-top: 36px;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-  transition: border-color 250ms;
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.eduNewsletterCard:hover { border-color: #888; opacity: 1; }
-.eduNewsletterText {
-  flex: 1;
-  padding: 24px;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.eduNewsletterLogo {
-  width: 160px;
-  height: 60px;
-  object-fit: contain;
-}
-.eduNewsletterSub {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 8px;
-}
-.eduNewsletterImg {
-  width: 100px;
-  flex-shrink: 0;
-  background: url('/substack.png') center / contain no-repeat #f5f5f5;
-}
-
-/* Experience */
-.expBox {
-  background: var(--gray-box);
-  border-radius: 2px;
-  padding: 48px 90px;
-  max-width: 620px;
-  margin: 0 auto;
-}
-.expBlock {
-  margin-bottom: 32px;
-}
-.expBlock:last-child { margin-bottom: 0; }
-.expTitle {
-  font-family: var(--heading);
-  font-size: 18px;
-  font-weight: 400;
-  font-style: normal;
-  margin: 0 0 1px;
-  color: #fff;
-}
-.expOrg {
-  font-size: 14px;
-  font-weight: 600;
-  margin: 0 0 1px;
-  color: rgba(255,255,255,0.8);
-}
-.expPeriod {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.55);
-  margin: 0 0 16px;
-}
-.expDesc {
-  font-size: 13px;
-  color: rgba(255,255,255,0.75);
-  max-width: 560px;
-  margin: 0 auto;
-  line-height: 1.7;
-}
+.eduNewsletterLink:hover { text-decoration-color: currentColor; }
 
 /* Projects */
 .projectGrid {
@@ -416,12 +371,12 @@ a:hover { opacity: 0.7; }
 }
 .outsideCardText h3 {
   font-family: var(--heading);
-  font-size: 20px;
+  font-size: 1.125rem;
   font-weight: 400;
   margin: 0 0 8px;
 }
 .outsideCardText p {
-  font-size: 14px;
+  font-size: 0.8125rem;
   color: var(--muted);
   margin: 0 0 16px;
   flex: 1;
@@ -433,15 +388,23 @@ a:hover { opacity: 0.7; }
   text-transform: uppercase;
 }
 
-/* Gallery Strip */
-
-.galleryStrip {
+/* Full-width gallery beneath the sign-off. */
+.footerGallery { width: 100%; }
+.galleryPreview {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.galleryPreview:focus-visible { outline: 2px solid #627a82; outline-offset: -2px; }
+.galleryStrip {
   display: flex;
   height: 260px;
   overflow: hidden;
-  cursor: pointer;
-  margin-top: 0;
 }
 .galleryStripItem {
   flex: 1;
@@ -450,27 +413,27 @@ a:hover { opacity: 0.7; }
   background-position: center;
   transition: flex 400ms ease;
 }
-.galleryStrip:hover .galleryStripItem { flex: 0.8; }
-.galleryStrip:hover .galleryStripItem:hover { flex: 1.6; }
+.galleryPreview:hover .galleryStripItem { flex: 0.8; }
+.galleryPreview:hover .galleryStripItem:hover { flex: 1.6; }
 .galleryStripOverlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.52);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 24px;
+  background: rgba(0, 0, 0, 0.52);
+  color: #fff;
+  font-family: var(--heading);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-align: center;
+  pointer-events: none;
   transition: background 250ms;
 }
-.galleryStrip:hover .galleryStripOverlay { background: rgba(0,0,0,0.38); }
-.galleryStripOverlay span {
-  color: #fff;
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(255,255,255,0.6);
-  padding-bottom: 2px;
-}
+.galleryPreview:hover .galleryStripOverlay { background: rgba(0, 0, 0, 0.38); }
 
 /* Footer */
 .footer {
@@ -479,7 +442,7 @@ a:hover { opacity: 0.7; }
   padding: 60px 48px;
 }
 .footerInner {
-  max-width: 800px;
+  max-width: var(--content-width);
   margin: 0 auto;
   display: flex;
   gap: 48px;
@@ -494,11 +457,16 @@ a:hover { opacity: 0.7; }
   opacity: 0.85;
 }
 .footerBio {
-  font-size: 15px;
+  font-size: 0.875rem;
   color: var(--text);
   line-height: 1.8;
 }
 .footerBio p { margin: 0 0 16px; }
+.footerThanks {
+  font-family: var(--heading);
+  font-style: italic;
+  font-size: 1.5rem;
+}
 .footerLink {
   display: inline-block;
   font-size: 11px;
@@ -566,7 +534,7 @@ a:hover { opacity: 0.7; }
   background: none;
   border: none;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 0.8125rem;
   font-weight: 300;
   color: var(--muted);
   cursor: pointer;
@@ -577,7 +545,7 @@ a:hover { opacity: 0.7; }
 .galleryBack:hover { opacity: 0.5; }
 .galleryPageTitle {
   font-family: var(--heading);
-  font-size: 22px;
+  font-size: 1.25rem;
   font-style: italic;
   color: var(--text);
 }
@@ -611,7 +579,7 @@ a:hover { opacity: 0.7; }
 }
 .galleryMasonryItem img:hover { opacity: 0.88; }
 .galleryCaption {
-  font-size: 15px;
+  font-size: 0.875rem;
   color: var(--muted);
   margin: 6px 0 0;
   font-family: var(--heading);
@@ -619,15 +587,20 @@ a:hover { opacity: 0.7; }
   letter-spacing: 0.03em;
 }
 
-/* Scroll fade-in */
+/* Content stays visible even when the scroll observer has not run. */
 .fadeUp {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  opacity: 1;
 }
 .fadeUp.visible {
-  opacity: 1;
-  transform: translateY(0);
+  animation: sectionReveal 0.7s ease-out;
+}
+@keyframes sectionReveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fadeUp.visible { animation: none; }
+  html { scroll-behavior: auto; }
 }
 .fadeSoft {
   opacity: 0;
@@ -648,14 +621,19 @@ a:hover { opacity: 0.7; }
 /* Responsive */
 @media (max-width: 700px) {
   .nav { padding: 16px 20px; }
-  .heroPhotoRow { padding: 24px 16px 0; gap: 8px; }
+  .heroPhotoRow { padding: 16px 16px 0; gap: 8px; }
   .heroPhotoSlot { height: 180px; }
-.profileSection { padding: 48px 24px 40px; }
-  .profileName { font-size: 30px; }
-  .profileRow { flex-direction: column; align-items: center; }
-  .profileBioBox { padding: 24px; max-width: 100%; }
-  .profilePhoto { margin: 20px auto 0; }
+  .profileSection { padding: 48px 24px; }
+  .profileName { font-size: 1.375rem; }
+  .profileRow { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 540px; }
+  .profilePhoto { width: 140px; max-width: 100%; justify-self: center; }
   .magSectionInner { padding: 0 24px; }
+  .resumeRow { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 28px 0; }
+  .experienceTimeline { --timeline-x: 4px; }
+  .experienceTimeline .resumeRow { gap: 12px; padding: 0 0 32px 28px; }
+  .resumePeriod { margin-top: 0; }
+  .magSectionTitle { font-size: 1.5rem; }
+  .resumeSectionInner .magDivider { margin-bottom: 32px; }
   .projectGrid { grid-template-columns: 1fr; }
   .outsideCards { grid-template-columns: 1fr; }
   .galleryStrip { height: 180px; }

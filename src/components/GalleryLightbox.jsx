@@ -21,7 +21,7 @@ export default function GalleryLightbox({ artworks, onClose }) {
     <div className="galleryPage">
       <div className="galleryPageHeader">
         <button className="galleryBack" onClick={onClose}>← back</button>
-        <span className="galleryPageTitle">my art</span>
+        <span className="galleryPageTitle">My Art</span>
       </div>
 
       <div className="galleryMasonry">

@@ -22,109 +22,95 @@ export default function App() {
       <NavBar />
 
       {/* Intro quote */}
-      <p className="introQuote">exploring <strong style={{fontWeight: 600}}>people and the planet</strong> through research, art, and community work across global contexts</p>
+      <p className="introQuote">Exploring <strong style={{fontWeight: 600}}>people and the planet</strong> to bring a cross-cultural lens to problem-solving.</p>
 
       {/* Hero Slideshow */}
       <HeroSlideshow />
       <p className="photoCredit">Original photos by Aru</p>
 
       {/* Profile */}
-      <section className="profileSection fadeUp" id="about">
-        <h1 className="profileName">Aru Kudassova</h1>
-        <div className="profileRow">
+      <section className="profileSection" id="about" aria-labelledby="profile-name">
+        <div className="profileRow fadeUp">
+          <img className="profilePhoto" src="/me.png" alt="Aru Kudassova" />
           <div className="profileBioBox">
-            <p>Hello, my name is Aru, I'm an Environmental Science and Computer Science undergraduate at Minerva University in San Francisco, CA.</p>
-            <p>Minerva's global rotation model has allowed me to gain hands-on industry experience early in my academic journey – collaborating with teams in energy research, urban infrastructure, and climate resilience across the U.S., East Asia, and Latin America, applying data and digital tools to real environmental systems.</p>
-            <p>As I explore the world, I'm also exploring more about myself – which I love to express through my creative work: newsletter, art, and more.</p>
-            <p>See a snapshot of my highlighted experiences below!</p>
+            <h1 className="profileName" id="profile-name">Aru Kudassova</h1>
+            <p>I study Computational Sciences and Sustainability at Minerva University, based in San Francisco, CA.</p>
+            <p>Through Minerva’s global rotation model, I’ve gained hands-on industry experience early in my academic journey, collaborating with teams across the U.S., East Asia, Latin America, and Europe on projects spanning data analytics, market intelligence, and digital product strategy.</p>
+            <p>As I explore the world, I’m also exploring more about myself – which I enjoy expressing through creative outlets: newsletter, visual art, and more.</p>
+            <p>See a snapshot of my professional experience below.</p>
           </div>
-          <div className="profilePhoto" />
         </div>
       </section>
 
       {/* Education */}
       <section className="magSection fadeUp" id="education">
-        <div className="magSectionInner">
-          <h2 className="magSectionTitle">education</h2>
+        <div className="magSectionInner resumeSectionInner">
+          <h2 className="magSectionTitle">Education</h2>
           <div className="magDivider" />
-          {education.map((e, i) => (
-            <div className="eduBlock" key={i}>
-              <p className="eduSchool">{e.school}</p>
-              {e.location && <p className="eduNote">{e.location}</p>}
-              <p className="eduDegree">{e.degree}</p>
-            </div>
-          ))}
-          <div className="eduRow">
-            <div className="eduLeft">
-              {education.map((e, i) => (
-                e.note && <div className="eduActivities" key={i}>{e.note.split("\n").map((line, j) => <p key={j}>{line}</p>)}</div>
-              ))}
-            </div>
-            <a href={newsletter.url} className="outsideCard eduNewsletterCard" target="_blank" rel="noopener noreferrer">
-              <div className="outsideCardImage" style={{ background: "url('/substack.png') center / 55% no-repeat #f5f5f5" }} />
-              <div className="outsideCardText">
-                <h3>Tellus Mater</h3>
-                <p>Minerva's sustainability newsletter</p>
-                <span className="outsideCta">Read on Substack →</span>
+          {education.map((e) => (
+            <article className="resumeRow" key={e.school}>
+              <p className="resumePeriod">{e.period}</p>
+              <div className="resumeDetails">
+                <h3 className="resumeTitle"><strong>{e.school}</strong>{e.location && ` · ${e.location}`}</h3>
+                <ul className="eduActivities">
+                  <li>{e.degree}</li>
+                  {e.note && e.note.split("\n").map((line) => <li key={line}>{line}</li>)}
+                  {e.newsletterRole && (
+                    <li>
+                      {e.newsletterRole}: <a href={newsletter.url} className="eduNewsletterLink" target="_blank" rel="noopener noreferrer">Read on Substack</a>
+                    </li>
+                  )}
+                </ul>
               </div>
-            </a>
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
       {/* Highlighted Experience */}
       <section className="magSection fadeUp" id="experience">
-        <div className="magSectionInner">
-          <h2 className="magSectionTitle">highlighted experience</h2>
+        <div className="magSectionInner resumeSectionInner experienceTimeline">
+          <h2 className="magSectionTitle">Highlighted Experience</h2>
           <div className="magDivider" />
-          <div className="expBox">
-            {experience.map((ex, i) => (
-              <div className="expBlock" key={i}>
-                <p className="expTitle">{ex.org}</p>
-                <p className="expOrg">{ex.title}</p>
-                <p className="expPeriod">{ex.period}</p>
+          {experience.map((ex) => (
+            <article className="resumeRow" key={`${ex.org}-${ex.period}`}>
+              <p className="resumePeriod">{ex.period}</p>
+              <div className="resumeDetails">
+                <h3 className="resumeTitle"><strong>{ex.org}</strong>{ex.location && ` · ${ex.location}`}</h3>
+                {ex.title && <p className="expRole">{ex.title}</p>}
                 {ex.description && <p className="expDesc">{ex.description}</p>}
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
 
-      {/* Art Gallery Strip */}
-      {artworks.length > 0 && (
-        <>
-        <div className="magSectionInner" style={{ marginBottom: "20px" }}>
-          <h2 className="magSectionTitle">my gallery</h2>
-          <div className="magDivider" />
-        </div>
-        <section className="galleryStrip" id="gallery" onClick={() => setGalleryOpen(true)}>
-          {artworks.slice(0, 6).map((art, i) => (
-            <div
-              key={i}
-              className="galleryStripItem"
-              style={{ backgroundImage: `url(${art.src})` }}
-            />
-          ))}
-          <div className="galleryStripOverlay">
-            <span>get a glimpse of my world →</span>
-          </div>
-        </section>
-        </>
-      )}
-
-{galleryOpen && artworks.length > 0 && (
-        <GalleryLightbox artworks={artworks} onClose={() => setGalleryOpen(false)} />
-      )}
-
       <footer className="footer">
         <div className="footerInner">
           <div className="footerBio">
-            <p style={{ fontFamily: "var(--heading)", fontStyle: "italic", fontSize: "24px" }}>Thank You for stopping by!</p>
+            <p className="footerThanks">Thank You for stopping by!</p>
             <a href="mailto:arukudass@gmail.com" className="footerLink">CONTACT ME</a>
           </div>
         </div>
       </footer>
+
+      {artworks.length > 0 && (
+          <section className="footerGallery" id="gallery" aria-label="Art gallery">
+            <button type="button" className="galleryPreview" onClick={() => setGalleryOpen(true)} aria-label="Open art gallery">
+              <span className="galleryStrip" aria-hidden="true">
+                {artworks.slice(0, 6).map((art) => (
+                  <span key={art.src} className="galleryStripItem" style={{ backgroundImage: `url(${art.src})` }} />
+                ))}
+              </span>
+              <span className="galleryStripOverlay">Get a glimpse of my world</span>
+            </button>
+          </section>
+      )}
+
+      {galleryOpen && artworks.length > 0 && (
+        <GalleryLightbox artworks={artworks} onClose={() => setGalleryOpen(false)} />
+      )}
     </>
   );
 }

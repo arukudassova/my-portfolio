@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const sections = ["about", "education", "experience", "gallery"];
+const sections = ["about", "education", "experience"];
 
 export default function NavBar() {
   const [active, setActive] = useState("");
@@ -26,7 +26,6 @@ export default function NavBar() {
         <a href="#about" className={`navLink${active === "about" ? " navLinkActive" : ""}`}>About</a>
         <a href="#education" className={`navLink${active === "education" ? " navLinkActive" : ""}`}>Education</a>
         <a href="#experience" className={`navLink${active === "experience" ? " navLinkActive" : ""}`}>Experience</a>
-        <a href="#gallery" className={`navLink${active === "gallery" ? " navLinkActive" : ""}`}>Gallery</a>
       </div>
       <div className="navRight">
         <a href="https://www.linkedin.com/in/akudassova" target="_blank" rel="noopener noreferrer" className="navIcon" aria-label="LinkedIn">
